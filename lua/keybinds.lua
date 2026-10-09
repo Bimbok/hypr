@@ -78,16 +78,8 @@ hl.bind(
 	hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
 	{ locked = true, repeating = true }
 )
-hl.bind(
-	"XF86AudioMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86AudioMicMute",
-	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-	{ locked = true, repeating = true }
-)
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true })
 
 -- hl.bind(
 -- 	"XF86AudioRaiseVolume",
@@ -162,14 +154,27 @@ hl.bind("ALT + SHIFT + TAB", hl.dsp.window.cycle_next({ prev = true }))
 -- end)
 
 -- gsr
-hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("gsr toggle"))
-hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd("gsr toggle --mic"))
-hl.bind(mainMod .. " + CTRL + G", hl.dsp.exec_cmd("gsr pause"))
-hl.bind(mainMod .. " + SHIFT + F10", hl.dsp.exec_cmd("gsr replay-toggle"))
-hl.bind(mainMod .. " + CTRL + F10", hl.dsp.exec_cmd("gsr replay-toggle --mic"))
-hl.bind(mainMod .. " + F8", hl.dsp.exec_cmd("gsr replay-10"))
-hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("gsr replay-30"))
-hl.bind(mainMod .. " + F10", hl.dsp.exec_cmd("gsr replay-60"))
+-- hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("gsr toggle"))
+-- hl.bind(mainMod .. " + SHIFT + G", hl.dsp.exec_cmd("gsr toggle --mic"))
+-- hl.bind(mainMod .. " + CTRL + G", hl.dsp.exec_cmd("gsr pause"))
+-- hl.bind(mainMod .. " + SHIFT + F10", hl.dsp.exec_cmd("gsr replay-toggle"))
+-- hl.bind(mainMod .. " + CTRL + F10", hl.dsp.exec_cmd("gsr replay-toggle --mic"))
+-- hl.bind(mainMod .. " + F8", hl.dsp.exec_cmd("gsr replay-10"))
+-- hl.bind(mainMod .. " + F9", hl.dsp.exec_cmd("gsr replay-30"))
+-- hl.bind(mainMod .. " + F10", hl.dsp.exec_cmd("gsr replay-60"))
+
+hl.bind(
+	"SUPER + G",
+	hl.dsp.exec_cmd("/usr/bin/quickshell ipc --any-display -p /usr/share/tide-island call recorder toggle")
+)
+hl.bind(
+	"SUPER + SHIFT + G",
+	hl.dsp.exec_cmd("/usr/bin/quickshell ipc --any-display -p /usr/share/tide-island call recorder toggleMic")
+)
+hl.bind(
+	"SUPER + F10",
+	hl.dsp.exec_cmd("/usr/bin/quickshell ipc --any-display -p /usr/share/tide-island call recorder saveReplay")
+)
 
 -- localsend
 hl.bind("ALT + W", hl.dsp.exec_cmd("localsend"))
@@ -221,4 +226,9 @@ hl.bind(
 hl.bind(
 	"SUPER + F",
 	hl.dsp.exec_cmd("/usr/bin/quickshell ipc --any-display -p /usr/share/tide-island call island toggle")
+)
+
+hl.bind(
+	"SUPER + K",
+	hl.dsp.exec_cmd("/usr/bin/quickshell ipc --any-display -p /usr/share/tide-island call tide toggleCalendar")
 )

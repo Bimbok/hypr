@@ -37,6 +37,15 @@ hl.window_rule({
 })
 
 hl.window_rule({
+	name = "whatsapp-special-magic",
+	match = { class = "chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default" },
+	workspace = "special:magic",
+	float = true,
+	size = "1300 800",
+	center = true,
+})
+
+hl.window_rule({
 	name = "localsend-float",
 	match = { class = "^(org.localsend.localsend_app)$" },
 	float = true,
@@ -76,6 +85,13 @@ hl.window_rule({
 hl.window_rule({
 	name = "hyprland-share-picker",
 	match = { class = "hyprland-share-picker" },
+	size = "1200 700",
+	float = true,
+})
+
+hl.window_rule({
+	name = "tide-island-config-app",
+	match = { class = "tide-island-config-app" },
 	size = "1200 700",
 	float = true,
 })

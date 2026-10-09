@@ -32,12 +32,12 @@ if hl.plugin.hyprglass then
 		dark = { tint_color = tonumber(c.background), brightness = 1.2, contrast = 1.8, saturation = 1.3, vibrancy = 1 },
 	})
 
-	hg.layer("waybar", { preset = "liquid_glass", mask_threshold = 0.1 })
-	hg.layer("swaync-control-center", { preset = "liquid_glass", mask_threshold = 0.5 })
-	hg.layer("swaync-notification-window", { preset = "liquid_glass", mask_threshold = 0.5 })
-	hg.layer("logout_dialog", { preset = "liquid_glass", mask_threshold = 0.5 })
-	hg.layer("rofi", { preset = "liquid_glass" })
-	hg.layer("swayosd", { preset = "liquid_glass" })
+	-- hg.layer("waybar", { preset = "liquid_glass", mask_threshold = 0.1 })
+	-- hg.layer("swaync-control-center", { preset = "liquid_glass", mask_threshold = 0.5 })
+	-- hg.layer("swaync-notification-window", { preset = "liquid_glass", mask_threshold = 0.5 })
+	-- hg.layer("logout_dialog", { preset = "liquid_glass", mask_threshold = 0.5 })
+	-- hg.layer("rofi", { preset = "liquid_glass" })
+	-- hg.layer("swayosd", { preset = "liquid_glass" })
 	hg.layer("debug-panel", { preset = "liquid_glass" })
 	hg.layer("quickshell", { preset = "liquid_glass" })
 end
