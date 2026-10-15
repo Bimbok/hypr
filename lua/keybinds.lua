@@ -232,3 +232,8 @@ hl.bind(
 	"SUPER + K",
 	hl.dsp.exec_cmd("/usr/bin/quickshell ipc --any-display -p /usr/share/tide-island call tide toggleCalendar")
 )
+
+hl.bind(
+	"SUPER + I",
+	hl.dsp.exec_cmd("/usr/bin/quickshell ipc --any-display -p /usr/share/tide-island call privacy toggle")
+)

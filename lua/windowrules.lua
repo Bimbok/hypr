@@ -37,11 +37,16 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "whatsapp-special-magic",
+	name = "whatsapp-4",
 	match = { class = "chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default" },
-	workspace = "special:magic",
-	float = true,
-	size = "1300 800",
+	workspace = "4",
+	center = true,
+})
+
+hl.window_rule({
+	name = "youtube-music-5",
+	match = { class = "chrome-cinhimbnkkaeohfgghhklpknlkffjgod-Default" },
+	workspace = "5",
 	center = true,
 })
 
