@@ -1,26 +1,30 @@
 -- See https://wiki.hypr.land/Configuring/Basics/Window-Rules/
 -- and https://wiki.hypr.land/Configuring/Basics/Workspace-Rules/
-hl.layer_rule({ blur = false, ignore_alpha = 0.5, match = { namespace = "logout_dialog" }, animation = "fade" })
-hl.layer_rule({ blur = false, animation = "slide left", match = { namespace = "rofi" } })
-hl.layer_rule({
-	blur = false,
-	ignore_alpha = 0.5,
-	animation = "slide top",
-	dim_around = false,
-	match = { namespace = "swaync-control-center" },
-})
-hl.layer_rule({
-	blur = false,
-	ignore_alpha = 0.5,
-	dim_around = false,
-	match = { namespace = "swaync-notification-window" },
-})
-hl.layer_rule({ blur = false, ignore_alpha = 0.5, match = { namespace = "swayosd" } })
-hl.layer_rule({ blur = false, match = { namespace = "waybar" } })
 
-hl.window_rule({ name = "rofi-float", match = { class = "^([Rr]ofi)$" }, float = true })
-hl.window_rule({ name = "rofi-pin", match = { class = "^([Rr]ofi)$" }, pin = true })
-hl.window_rule({ name = "rofi-center", match = { class = "^([Rr]ofi)$" }, center = true })
+-- hl.layer_rule({ blur = false, ignore_alpha = 0.5, match = { namespace = "logout_dialog" }, animation = "fade" })
+
+-- hl.layer_rule({
+-- 	blur = false,
+-- 	ignore_alpha = 0.5,
+-- 	animation = "slide top",
+-- 	dim_around = false,
+-- 	match = { namespace = "swaync-control-center" },
+-- })
+-- hl.layer_rule({
+-- 	blur = false,
+-- 	ignore_alpha = 0.5,
+-- 	dim_around = false,
+-- 	match = { namespace = "swaync-notification-window" },
+-- })
+
+-- hl.layer_rule({ blur = false, ignore_alpha = 0.5, match = { namespace = "swayosd" } })
+
+-- hl.layer_rule({ blur = false, match = { namespace = "waybar" } })
+
+-- hl.layer_rule({ blur = false, animation = "slide left", match = { namespace = "rofi" } })
+-- hl.window_rule({ name = "rofi-float", match = { class = "^([Rr]ofi)$" }, float = true })
+-- hl.window_rule({ name = "rofi-pin", match = { class = "^([Rr]ofi)$" }, pin = true })
+-- hl.window_rule({ name = "rofi-center", match = { class = "^([Rr]ofi)$" }, center = true })
 
 -- Example windowrule
 -- hl.window_rule({ name = "kitty-float", match = { class = "^(kitty)$", title = "^(kitty)$" }, float = true })
@@ -33,20 +37,6 @@ hl.window_rule({
 	workspace = "special:magic",
 	float = true,
 	size = "1300 800",
-	center = true,
-})
-
-hl.window_rule({
-	name = "whatsapp-4",
-	match = { class = "chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default" },
-	workspace = "4",
-	center = true,
-})
-
-hl.window_rule({
-	name = "youtube-music-5",
-	match = { class = "chrome-cinhimbnkkaeohfgghhklpknlkffjgod-Default" },
-	workspace = "5",
 	center = true,
 })
 
@@ -97,8 +87,15 @@ hl.window_rule({
 hl.window_rule({
 	name = "tide-island-config-app",
 	match = { class = "tide-island-config-app" },
-	size = "1200 700",
+	size = "1700 900",
 	float = true,
+	center = true,
+})
+
+hl.window_rule({
+	name = "lastwave",
+	match = { class = "Com.lastwave.lastwave_desktop" },
+	workspace = "5",
 })
 
 -- Fix some dragging issues with XWayland

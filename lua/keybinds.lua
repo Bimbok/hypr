@@ -180,6 +180,8 @@ hl.bind(
 hl.bind("ALT + W", hl.dsp.exec_cmd("localsend"))
 
 hl.bind("ALT + Q", hl.dsp.exec_cmd("kitty --class kitty-float"))
+-- kitty custom session
+hl.bind(mainMod .. "+ SHIFT + Q", hl.dsp.exec_cmd("kitty --session ~/.config/kitty/sessions/lazy-bimbok.kitty-session"))
 
 -- hl.bind(mainMod .. "+ W", hl.dsp.exec_cmd("qs ipc -p /usr/share/chillpill-shell call wallpaperSwitcher toggle"))
 hl.bind(
@@ -236,4 +238,19 @@ hl.bind(
 hl.bind(
 	"SUPER + I",
 	hl.dsp.exec_cmd("/usr/bin/quickshell ipc --any-display -p /usr/share/tide-island call privacy toggle")
+)
+
+hl.bind(
+	"SUPER + U",
+	hl.dsp.exec_cmd("/usr/bin/quickshell ipc --any-display -p /usr/share/tide-island call glance toggle")
+)
+
+hl.bind(
+	"SUPER + H",
+	hl.dsp.exec_cmd("/usr/bin/quickshell ipc --any-display -p /usr/share/tide-island call island toggleStyle")
+)
+
+hl.bind(
+	"SUPER+ Space",
+	hl.dsp.exec_cmd("/usr/bin/quickshell ipc --any-display -p /usr/share/tide-island call tide toggleSpotlight")
 )

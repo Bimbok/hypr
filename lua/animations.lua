@@ -85,9 +85,9 @@ for _, animation in ipairs({
 	{ leaf = "fade", enabled = true, speed = 7, bezier = "silk_out" },
 
 	-- Workspaces
-	{ leaf = "workspaces", enabled = true, speed = 7, bezier = "silk_out", style = "slide" },
-	{ leaf = "workspacesIn", enabled = true, speed = 7, bezier = "silk_out", style = "slide" },
-	{ leaf = "workspacesOut", enabled = true, speed = 7, bezier = "silk_in", style = "slide" },
+	{ leaf = "workspaces", enabled = true, speed = 7, bezier = "silk_out", style = "slidevert" },
+	{ leaf = "workspacesIn", enabled = true, speed = 7, bezier = "silk_out", style = "slidevert" },
+	{ leaf = "workspacesOut", enabled = true, speed = 7, bezier = "silk_in", style = "slidevert" },
 
 	-- Special workspace / scratchpad
 	{ leaf = "specialWorkspace", enabled = true, speed = 6, bezier = "special_silk_in", style = "slidevert" },

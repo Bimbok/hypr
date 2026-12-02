@@ -39,7 +39,7 @@ if hl.plugin.hyprglass then
 	-- hg.layer("rofi", { preset = "liquid_glass" })
 	-- hg.layer("swayosd", { preset = "liquid_glass" })
 	hg.layer("debug-panel", { preset = "liquid_glass" })
-	hg.layer("quickshell", { preset = "liquid_glass" })
+	hg.layer("tide-island", { preset = "liquid_glass", mask_mode = "alpha", mask_threshold = 0.3 })
 end
 
 -- if hl.plugin.scrolloverview then
@@ -63,3 +63,30 @@ end
 -- 		},
 -- 	})
 -- end
+--
+
+if hl.plugin.dynamic_cursors then
+	hl.config({
+		plugin = {
+			dynamic_cursors = {
+
+				enabled = true,
+				mode = "none",
+
+				shake = {
+					enabled = true,
+					threshold = 4.0,
+
+					base = 4.0,
+					speed = 4.0,
+					influence = 0.0,
+					limit = 0.0,
+
+					timeout = 2000,
+					effects = false,
+					ipc = false,
+				},
+			},
+		},
+	})
+end
