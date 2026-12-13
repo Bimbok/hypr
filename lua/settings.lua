@@ -2,7 +2,7 @@
 return {
 	programs = {
 		terminal = "kitty",
-		file_manager = "nautilus",
+		file_manager = "luciole",
 		menu = "rofi -show drun",
 		browser = "helium-browser",
 		discord = "discord",
