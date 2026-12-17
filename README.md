@@ -58,6 +58,7 @@
 | **fyzenor** | Modular C++17 terminal file manager with Kitty Graphics previews and Neovim integration | [Bimbok/fyzenor](https://github.com/Bimbok/fyzenor) |
 | **nvim** | Neovim configuration built on LazyVim with custom dashboard and terminal integration | [Bimbok/nvim](https://github.com/Bimbok/nvim) |
 | **kitty** | Terminal emulator setup with floating (`kitty-float`) and Neovim session profiles | [Bimbok/kitty](https://github.com/Bimbok/kitty) |
+| **fastfetch** | Modular system information presets with Kitty Graphics logos and Tmux fallback | [Bimbok/fastfetch](https://github.com/Bimbok/fastfetch) |
 | **luciole** | GPU-native Wayland GUI file manager | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) |
 | **hyprglass** | Liquid Glass refraction, chromatic aberration, and blur shader plugin for Hyprland | [hyprnux/hyprglass](https://github.com/hyprnux/hyprglass) |
 
