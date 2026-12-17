@@ -1,84 +1,200 @@
-# Hyprland Config
+<div align="center">
 
-A polished Hyprland configuration focused on a clean desktop, smooth animations, and a cohesive aesthetic. It combines subtle transparency/blur, consistent colors, and a curated set of scripts and services to deliver a refined daily-driver experience.
+# Hyprland
 
-## Highlights
+<sub>Native Lua Configuration &middot; Scrolling Layout &middot; Liquid Glass &middot; Tide Island</sub>
 
-- Cohesive theme: centralized colors in `colors.conf` and consistent use across configs.
-- Smooth visuals: rounded corners, blur, and animations tuned for a soft, modern look.
-- Practical UX: sensible gaps/borders, fast app launching, and useful status/notification tooling.
-- Lightweight automation: small Bash scripts for battery notifications and music metadata.
+<br />
 
-## Project Structure
+[![Hyprland](https://img.shields.io/badge/Hyprland-0.57%2B-a1d39a?style=for-the-badge&logo=hyprland&logoColor=a1d39a&labelColor=10140f)](https://hyprland.org)
+[![Lua](https://img.shields.io/badge/Config-Native%20Lua-a6d395?style=for-the-badge&logo=lua&logoColor=a6d395&labelColor=10140f)](hyprland.lua)
+[![Arch Linux](https://img.shields.io/badge/OS-Arch%20Linux-a0cfd4?style=for-the-badge&logo=archlinux&logoColor=a0cfd4&labelColor=10140f)](https://archlinux.org)
+[![Tide Island](https://img.shields.io/badge/Shell-Tide%20Island-294f1f?style=for-the-badge&labelColor=10140f)](https://github.com/Bimbok/Tide-island-extended)
 
-- Core configs: `hyprland.conf`, `hypridle.conf`, `hyprlock.conf`, `hyprpaper.conf`, `colors.conf`.
-- Scripts: `Scripts/` (`battery_notify.sh`, `music-status.sh`).
-- Assets: `Images/` and `Fonts/` for lockscreen and UI visuals.
+<p>
+  <a href="#previews">Previews</a> &middot;
+  <a href="#ecosystem">Ecosystem</a> &middot;
+  <a href="#specs">Specs</a> &middot;
+  <a href="#architecture">Architecture</a> &middot;
+  <a href="#requirements">Requirements</a> &middot;
+  <a href="#setup">Setup</a> &middot;
+  <a href="#keybinds">Keybinds</a>
+</p>
+
+---
+
+## Previews
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Simple/fastfetch.png" alt="System Overview" /><br />
+      <sub><b>System Overview</b> &mdash; kitty, fish, fastfetch, and Tide Island</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Simple/fyzenor.png" alt="Fyzenor Terminal File Manager" /><br />
+      <sub><b>Terminal File Manager</b> &mdash; fyzenor running inside kitty</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="Simple/luciole.png" alt="Luciole File Manager" /><br />
+      <sub><b>GUI File Manager</b> &mdash; luciole native Wayland interface</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="Simple/neovim-cava.png" alt="Neovim and Cava" /><br />
+      <sub><b>Editor &amp; Audio</b> &mdash; LazyVim dashboard and cava visualizer</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Ecosystem
+
+| Component | Role | Repository |
+| :--- | :--- | :--- |
+| **Tide-island-extended** | Dynamic Island bar, lockscreen (`tide-island-lock`), launcher, spotlight, control center, overview, wallpaper picker, and screen recorder | [Bimbok/Tide-island-extended](https://github.com/Bimbok/Tide-island-extended) |
+| **fyzenor** | Modular C++17 terminal file manager with Kitty Graphics previews and Neovim integration | [Bimbok/fyzenor](https://github.com/Bimbok/fyzenor) |
+| **nvim** | Neovim configuration built on LazyVim with custom dashboard and terminal integration | [Bimbok/nvim](https://github.com/Bimbok/nvim) |
+| **kitty** | Terminal emulator setup with floating (`kitty-float`) and Neovim session profiles | [Bimbok/kitty](https://github.com/Bimbok/kitty) |
+| **luciole** | GPU-native Wayland GUI file manager | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) |
+| **hyprglass** | Liquid Glass refraction, chromatic aberration, and blur shader plugin for Hyprland | [hyprnux/hyprglass](https://github.com/hyprnux/hyprglass) |
+
+---
+
+## Specs
+
+| Category | Configuration |
+| :--- | :--- |
+| **Entry Point** | Native Hyprland Lua (`hyprland.lua`); `hyprland.conf` retained only as an empty marker |
+| **Layout** | `scrolling` (`column_width = 0.60`, `fullscreen_on_one_column = true`, `follow_focus = true`) |
+| **Geometry & Borders** | `gaps_in = 6`, `gaps_out = 12`, `border_size = 2`, `rounding = 25`, `rounding_power = 4` |
+| **Blur & Opacity** | Active `0.90` / inactive `0.80`, dim `0.1`, blur `size = 5`, `passes = 2`, `contrast = 1.8` |
+| **Animations** | Custom `Silk Motion` curves (`silk`, `silk_in`, `silk_out`, `silk_bloom`) across windows, workspaces, and layers |
+| **Color Palette** | Wallpaper-derived tokens in `lua/colors.lua` (`#10140f` surface, `#a1d39a` primary, `#a0cfd4` tertiary) |
+| **Plugins** | `hyprglass` (`liquid_glass` preset on `tide-island` and `debug-panel`) and `dynamic_cursors` via `hyprpm` |
+| **Idle & Lock** | `hypridle` dims at 2.5m, locks via `tide-island-lock` at 5m, DPMS off at 5.5m, suspends at 30m |
+| **Renderer & Cursor** | `WLR_RENDERER=vulkan`, Wayland Ozone hints, `ye-shunguang-zzz-cursors` at size `32` |
+
+---
+
+## Architecture
+
+| Path | Role |
+| :--- | :--- |
+| `hyprland.lua` | Root configuration entrypoint requiring all active `lua.*` modules |
+| `hyprland.conf` | Empty compatibility marker noting `hyprland.lua` is active |
+| `hypridle.conf` | Idle timeout listeners, DPMS control, and `tide-island-lock` integration |
+| `lua/` | Modular Lua configuration files for visuals, inputs, plugins, and keybinds |
+| `Scripts/` | Helper automation (`battery_notify.sh` for low/critical battery alerts) |
+| `Simple/` | Rounded-cropped desktop preview screenshots |
+
+<br />
+
+<details>
+<summary><strong>Inspect all <code>lua/</code> modules</strong></summary>
+
+<br />
+
+| Module | Responsibility |
+| :--- | :--- |
+| `lua/animations.lua` | Silk Motion bezier curves and per-leaf animation speeds and styles |
+| `lua/appearance.lua` | Gaps, gradient borders, corner rounding, opacity, shadow, and blur settings |
+| `lua/autostart.lua` | Starts `hyprpm reload -n`, `awww-daemon`, `hypridle`, and `Scripts/battery_notify.sh` |
+| `lua/colors.lua` | Generated Material-style color tokens synced to the active wallpaper |
+| `lua/cursor.lua` | Sets `ye-shunguang-zzz-cursors` (`32`) and applies cursor on startup |
+| `lua/environment.lua` | Wayland, Vulkan renderer, cursor size, Mozilla, and Electron environment variables |
+| `lua/input.lua` | US keyboard layout, touchpad natural scroll, and 3-finger horizontal workspace swipe |
+| `lua/keybinds.lua` | App launchers, window management, workspaces, scratchpads, media, and screenshots |
+| `lua/layout.lua` | `scrolling`, `dwindle`, and `master` layout tuning |
+| `lua/misc.lua` | Disables default Hyprland wallpaper/logo; enables manual resize and drag animations |
+| `lua/monitor.lua` | Primary and external (`HDMI-A-1`) monitor mode, position, and scale |
+| `lua/permissions.lua` | Reference screencopy and plugin permission rules |
+| `lua/plugins.lua` | `hyprglass` (`liquid_glass` preset and layer rules) and `dynamic_cursors` config |
+| `lua/settings.lua` | Program aliases (`kitty`, `luciole`, `fyzenor`, `helium-browser`, `discord`, `nvim`) |
+| `lua/tide-island.lua` | Quickshell IPC bindings for Tide Island overlays, navigation, and recorder |
+| `lua/windowrules.lua` | Floating rules, `special:magic` placement for Discord, and XWayland drag/scaling fixes |
+
+</details>
+
+---
 
 ## Requirements
 
-These are referenced directly in the configs or scripts:
+| Layer | Packages & Tools |
+| :--- | :--- |
+| **Compositor & Shell** | `hyprland` (0.55+ Lua support), `quickshell`, `Tide-island-extended` (`tide-island-lock`), `hypridle`, `awww-daemon` |
+| **Plugins** | `hyprpm` with `hyprglass` and `dynamic_cursors` |
+| **Core Applications** | `kitty`, `fish`, `fyzenor`, `luciole`, `helium-browser`, `discord`, `neovim` |
+| **System Utilities** | `hyprshot`, `brightnessctl`, `wireplumber` (`wpctl`), `playerctl`, `libnotify` (`notify-send`) |
 
-- Hyprland
-- waybar
-- hypridle
-- hyprlock
-- hyprpaper or `swww-daemon`
-- swaync
-- swayosd
-- rofi
-- kitty
-- nautilus
-- playerctl (music script)
-- notify-send (battery script; typically `libnotify`)
+---
 
 ## Setup
 
-1. Place this repo at `~/.config/hypr`.
-2. Ensure required packages are installed.
-3. Reload Hyprland:
-   ```sh
-   hyprctl reload
-   ```
+Clone the repository to `~/.config/hypr`, ensure the dependencies and `hyprpm` plugins are installed, then reload Hyprland:
 
-## Usage
+</div>
 
-- Rofi menu: `rofi -show drun` (configured as `$menu`).
-- Reload config after edits:
-  ```sh
-  hyprctl reload
-  ```
-- Run scripts manually for testing:
-  ```sh
-  bash Scripts/battery_notify.sh
-  bash Scripts/music-status.sh --title
-  ```
+```sh
+git clone git@github.com:Bimbok/hypr.git ~/.config/hypr
+hyprctl reload
+```
 
-## Customization
+```sh
+bash Scripts/battery_notify.sh
+```
 
-- Colors: edit `colors.conf` and reload.
-- Autostart: adjust the `exec-once` lines in `hyprland.conf`.
-- Wallpaper: update your wallpaper script or `hyprpaper.conf` as preferred.
-- Music art fallback: edit `DEFAULT_ART` in `Scripts/music-status.sh`.
+<div align="center">
 
-## Notes
+---
 
-- The config assumes a sensible Wayland stack and may reference local paths. Update them if your layout differs.
-- Layer rules rely on namespaces from `hyprctl layers`. If effects don’t apply, verify the namespace names.
-- [Waybar config repo](https://github.com/Bimbok/waybar.git)
-- [Wlogout config repo](https://github.com/Bimbok/wlogout.git)
-- [Rofi config repo](https://github.com/Bimbok/rofi.git)
+## Keybinds
 
-## Screenshots
+### Core, Windows &amp; Applications
 
-Sample shots from `Simple/`:
-![Hyprland sample 1](Simple/2026-03-04-185000_hyprshot.png)
-![Hyprland sample 2](Simple/2026-03-04-184721_hyprshot.png)
-![Hyprland sample 3](Simple/2026-03-04-184744_hyprshot.png)
-![Hyprland sample 4](Simple/2026-03-04-184706_hyprshot.png)
-![Hyprland sample 5](Simple/2026-03-18-235203_hyprshot.png)
-![Hyprland sample 6](Simple/2026-03-18-235232_hyprshot.png)
+| Binding | Action |
+| :--- | :--- |
+| <kbd>SUPER</kbd> + <kbd>Q</kbd> | Launch terminal (`kitty`) |
+| <kbd>ALT</kbd> + <kbd>Q</kbd> | Launch floating terminal (`kitty-float`) |
+| <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>Q</kbd> | Launch Neovim Kitty session |
+| <kbd>SUPER</kbd> + <kbd>E</kbd> | Open GUI file manager (`luciole`) |
+| <kbd>SUPER</kbd> + <kbd>D</kbd> | Open terminal file manager (`fyzenor`) |
+| <kbd>SUPER</kbd> + <kbd>Z</kbd> | Open browser (`helium-browser`) |
+| <kbd>SUPER</kbd> + <kbd>A</kbd> | Open Discord (`special:magic` scratchpad) |
+| <kbd>SUPER</kbd> + <kbd>C</kbd> | Close active window |
+| <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>V</kbd> | Toggle floating state |
+| <kbd>SUPER</kbd> + <kbd>P</kbd> / <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>P</kbd> | Pseudo tile / promote column in scrolling layout |
+| <kbd>ALT</kbd> + <kbd>TAB</kbd> / <kbd>ALT</kbd> + <kbd>SHIFT</kbd> + <kbd>TAB</kbd> | Cycle windows forward / backward |
+| <kbd>SUPER</kbd> + <kbd>Arrows</kbd> | Move window focus |
+| <kbd>SUPER</kbd> + <kbd>0-9</kbd> / <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>0-9</kbd> | Switch workspace / move window to workspace |
+| <kbd>SUPER</kbd> + <kbd>S</kbd> / <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>S</kbd> | Toggle / move window to `special:magic` |
+| <kbd>ALT</kbd> + <kbd>S</kbd> / <kbd>ALT</kbd> + <kbd>SHIFT</kbd> + <kbd>S</kbd> | Toggle / move window to `special:mirage` |
+| <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>L</kbd> | Lock session (`tide-island-lock`) |
+| <kbd>SUPER</kbd> + <kbd>M</kbd> | Exit Hyprland |
+| <kbd>PRINT</kbd> / <kbd>SUPER</kbd> + <kbd>PRINT</kbd> / <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>PRINT</kbd> | Capture output / window / region via `hyprshot` |
+
+### Tide Island Controls
+
+| Binding | Action |
+| :--- | :--- |
+| <kbd>SUPER</kbd> + <kbd>R</kbd> / <kbd>SUPER</kbd> + <kbd>Space</kbd> | Application launcher / Spotlight |
+| <kbd>SUPER</kbd> + <kbd>V</kbd> | Clipboard history |
+| <kbd>SUPER</kbd> + <kbd>F</kbd> / <kbd>SUPER</kbd> + <kbd>H</kbd> | Toggle island / island style |
+| <kbd>SUPER</kbd> + <kbd>Left</kbd> / <kbd>SUPER</kbd> + <kbd>Right</kbd> | Swipe island left / right |
+| <kbd>SUPER</kbd> + <kbd>X</kbd> / <kbd>SUPER</kbd> + <kbd>N</kbd> | Control center / Notification center |
+| <kbd>SUPER</kbd> + <kbd>K</kbd> / <kbd>SUPER</kbd> + <kbd>B</kbd> | Calendar / Weather |
+| <kbd>SUPER</kbd> + <kbd>I</kbd> / <kbd>SUPER</kbd> + <kbd>U</kbd> | Privacy overlay / Glance |
+| <kbd>SUPER</kbd> + <kbd>Tab</kbd> / <kbd>SUPER</kbd> + <kbd>Escape</kbd> | Overview / Power menu |
+| <kbd>SUPER</kbd> + <kbd>J</kbd> / <kbd>SUPER</kbd> + <kbd>Down</kbd> / <kbd>SUPER</kbd> + <kbd>T</kbd> | Media player / Clock / Timer |
+| <kbd>SUPER</kbd> + <kbd>O</kbd> / <kbd>SUPER</kbd> + <kbd>W</kbd> | File shelf / Wallpaper picker |
+| <kbd>SUPER</kbd> + <kbd>G</kbd> / <kbd>SUPER</kbd> + <kbd>SHIFT</kbd> + <kbd>G</kbd> / <kbd>SUPER</kbd> + <kbd>F10</kbd> | Toggle recorder / toggle mic / save replay |
+
+---
 
 ## License
 
-Personal configuration; reuse and modify freely.
+<sub>Personal configuration; reuse and modify freely.</sub>
+
+</div>
