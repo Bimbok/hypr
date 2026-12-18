@@ -70,6 +70,7 @@
 
 | Component | Role | Repository |
 | :--- | :--- | :--- |
+| **matugen** | Central wallpaper-driven Material You theming engine powering 15 active templates and live reload hooks | [Bimbok/matugen](https://github.com/Bimbok/matugen) |
 | **Tide-island-extended** | Dynamic Island bar, lockscreen (`tide-island-lock`), launcher, spotlight, control center, overview, wallpaper picker, and screen recorder | [Bimbok/Tide-island-extended](https://github.com/Bimbok/Tide-island-extended) |
 | **fyzenor** | Modular C++17 terminal file manager with Kitty Graphics previews and Neovim integration | [Bimbok/fyzenor](https://github.com/Bimbok/fyzenor) |
 | **nvim** | Neovim configuration built on LazyVim with custom dashboard and terminal integration | [Bimbok/nvim](https://github.com/Bimbok/nvim) |
