@@ -64,6 +64,17 @@
 | **hyprglass** | Liquid Glass refraction, chromatic aberration, and blur shader plugin for Hyprland | [hyprnux/hyprglass](https://github.com/hyprnux/hyprglass) |
 | **niri** | Scrollable-tiling Wayland compositor configuration mirroring this setup with Tide Island integration | [Bimbok/niri](https://github.com/Bimbok/niri) |
 
+### Previously Used
+
+<sub>No longer part of the active setup; kept for reference.</sub>
+
+<br />
+
+| Component | Role | Repository |
+| :--- | :--- | :--- |
+| **waybar** | Previous status bar configuration (replaced by Tide Island) | [Bimbok/waybar](https://github.com/Bimbok/waybar) |
+| **rofi** | Previous application launcher configuration (replaced by Tide Island) | [Bimbok/rofi](https://github.com/Bimbok/rofi) |
+
 ---
 
 ## Specs
