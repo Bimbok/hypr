@@ -59,8 +59,10 @@
 | **nvim** | Neovim configuration built on LazyVim with custom dashboard and terminal integration | [Bimbok/nvim](https://github.com/Bimbok/nvim) |
 | **kitty** | Terminal emulator setup with floating (`kitty-float`) and Neovim session profiles | [Bimbok/kitty](https://github.com/Bimbok/kitty) |
 | **fastfetch** | Modular system information presets with Kitty Graphics logos and Tmux fallback | [Bimbok/fastfetch](https://github.com/Bimbok/fastfetch) |
+| **yazi** | Terminal file manager configuration with Gruvbox Dark theme, custom linemode, Git status, and plugins | [Bimbok/yazi](https://github.com/Bimbok/yazi) |
 | **luciole** | GPU-native Wayland GUI file manager | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) |
 | **hyprglass** | Liquid Glass refraction, chromatic aberration, and blur shader plugin for Hyprland | [hyprnux/hyprglass](https://github.com/hyprnux/hyprglass) |
+| **niri** | Scrollable-tiling Wayland compositor configuration mirroring this setup with Tide Island integration | [Bimbok/niri](https://github.com/Bimbok/niri) |
 
 ---
 
