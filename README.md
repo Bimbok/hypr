@@ -75,6 +75,7 @@
 | **fyzenor** | Modular C++17 terminal file manager with Kitty Graphics previews and Neovim integration | [Bimbok/fyzenor](https://github.com/Bimbok/fyzenor) |
 | **nvim** | Neovim configuration built on LazyVim with custom dashboard and terminal integration | [Bimbok/nvim](https://github.com/Bimbok/nvim) |
 | **kitty** | Terminal emulator setup with floating (`kitty-float`) and Neovim session profiles | [Bimbok/kitty](https://github.com/Bimbok/kitty) |
+| **fish** | Cached Fish shell configuration with Gruvbox `fzf`, lazy `pyenv`, and `eza`/`bat` helpers | [Bimbok/fish](https://github.com/Bimbok/fish) |
 | **fastfetch** | Modular system information presets with Kitty Graphics logos and Tmux fallback | [Bimbok/fastfetch](https://github.com/Bimbok/fastfetch) |
 | **yazi** | Terminal file manager configuration with Gruvbox Dark theme, custom linemode, Git status, and plugins | [Bimbok/yazi](https://github.com/Bimbok/yazi) |
 | **tmux** | Terminal multiplexer configuration with custom Matugen-aware theme, SessionX, Floax, and Vim-style navigation | [Bimbok/tmux](https://github.com/Bimbok/tmux) |
@@ -156,9 +157,9 @@
 
 | Layer | Packages & Tools |
 | :--- | :--- |
-| **Compositor & Shell** | `hyprland` (0.55+ Lua support), `quickshell`, `Tide-island-extended` (`tide-island-lock`), `hypridle`, `awww-daemon` |
+| **Compositor & Shell** | `hyprland` (0.55+ Lua support), `quickshell`, `Tide-island-extended` (`tide-island-lock`), `hypridle`, `awww-daemon`, `matugen` |
 | **Plugins** | `hyprpm` with `hyprglass` and `dynamic_cursors` |
-| **Core Applications** | `kitty`, `fish`, `fyzenor`, `luciole`, `helium-browser`, `discord`, `neovim` |
+| **Core Applications** | `kitty`, `fish`, `tmux`, `fyzenor`, `luciole`, `mpv`, `helium-browser`, `discord`, `neovim` |
 | **System Utilities** | `hyprshot`, `brightnessctl`, `wireplumber` (`wpctl`), `playerctl`, `libnotify` (`notify-send`) |
 
 ---
