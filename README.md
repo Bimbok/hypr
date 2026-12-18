@@ -46,7 +46,23 @@
       <sub><b>Editor &amp; Audio</b> &mdash; LazyVim dashboard and cava visualizer</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="Simple/obsidian.png" alt="Obsidian" /><br />
+      <sub><b>Notes</b> &mdash; Obsidian with blurred Hyprland transparency and Tide Island</sub>
+    </td>
+  </tr>
 </table>
+
+<br />
+
+### Full Setup Demo
+
+<a href="https://youtu.be/6C1CMt7nFLE">
+  <img src="https://img.youtube.com/vi/6C1CMt7nFLE/maxresdefault.jpg" alt="Full Hyprland Setup Demo" width="85%" />
+</a>
+<br />
+<sub><b>Video Demo</b> &mdash; walkthrough of the approximate full setup (<a href="https://youtu.be/6C1CMt7nFLE">watch on YouTube</a>)</sub>
 
 ---
 
