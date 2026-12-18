@@ -62,7 +62,6 @@
 | **yazi** | Terminal file manager configuration with Gruvbox Dark theme, custom linemode, Git status, and plugins | [Bimbok/yazi](https://github.com/Bimbok/yazi) |
 | **luciole** | GPU-native Wayland GUI file manager | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) |
 | **hyprglass** | Liquid Glass refraction, chromatic aberration, and blur shader plugin for Hyprland | [hyprnux/hyprglass](https://github.com/hyprnux/hyprglass) |
-| **niri** | Scrollable-tiling Wayland compositor configuration mirroring this setup with Tide Island integration | [Bimbok/niri](https://github.com/Bimbok/niri) |
 
 ### Previously Used
 
@@ -210,5 +209,9 @@ bash Scripts/battery_notify.sh
 ## License
 
 <sub>Personal configuration; reuse and modify freely.</sub>
+
+<br />
+
+<sub>Also available (not currently in use): <a href="https://github.com/Bimbok/niri">Bimbok/niri</a> &mdash; a scrollable-tiling Wayland compositor configuration mirroring this setup with Tide Island integration.</sub>
 
 </div>
