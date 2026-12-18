@@ -77,6 +77,7 @@
 | **fastfetch** | Modular system information presets with Kitty Graphics logos and Tmux fallback | [Bimbok/fastfetch](https://github.com/Bimbok/fastfetch) |
 | **yazi** | Terminal file manager configuration with Gruvbox Dark theme, custom linemode, Git status, and plugins | [Bimbok/yazi](https://github.com/Bimbok/yazi) |
 | **tmux** | Terminal multiplexer configuration with custom Matugen-aware theme, SessionX, Floax, and Vim-style navigation | [Bimbok/tmux](https://github.com/Bimbok/tmux) |
+| **mpv** | Wayland media player configuration with VAAPI decoding, smooth motion, Tethys OSC (Matugen), and thumbnails | [Bimbok/mpv](https://github.com/Bimbok/mpv) |
 | **luciole** | GPU-native Wayland GUI file manager | [noctalia-dev/luciole](https://github.com/noctalia-dev/luciole) |
 | **hyprglass** | Liquid Glass refraction, chromatic aberration, and blur shader plugin for Hyprland | [hyprnux/hyprglass](https://github.com/hyprnux/hyprglass) |
 
